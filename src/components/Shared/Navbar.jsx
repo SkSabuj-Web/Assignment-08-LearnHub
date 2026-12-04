@@ -1,21 +1,83 @@
 "use client";
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, GraduationCap } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "Instructors", href: "/instructors" },
-    { name: "Students", href: "/students" },
-    { name: "Courses", href: "/courses" },
+
+const publicLinks = [
+  { name: "Home", href: "/" },
+  { name: "Upcoming Events", href: "/upcoming-events" },
 ];
+
 export default function Navbar() {
-    const { data: session } = authClient.useSession();
-    const handleSignout = () => {
-        authClient.signOut();
-    };
-    console.log(session);
-    return (_jsx("header", { className: "sticky top-0 z-50 border-b bg-white/90 backdrop-blur", children: _jsxs("nav", { className: "container mx-auto flex h-20 items-center justify-between px-6", children: [_jsx(Button, { onClick: handleSignout, children: "Signout a" }), _jsxs(Link, { href: "/", className: "flex items-center gap-2", children: [_jsx("div", { className: "rounded-lg bg-indigo-600 p-2 text-white", children: _jsx(GraduationCap, { size: 25 }) }), _jsxs("span", { className: "text-2xl font-bold text-gray-900", children: ["Learn", _jsx("span", { className: "text-indigo-600", children: "Hub" })] })] }), _jsx("div", { className: "hidden items-center gap-8 md:flex", children: navLinks.map((link) => (_jsx(Link, { href: link.href, className: "text-sm font-medium text-gray-600 transition hover:text-indigo-600", children: link.name }, link.name))) }), _jsxs("div", { className: "hidden items-center gap-3 md:flex", children: [_jsx(Button, { variant: "ghost", children: _jsx(Link, { href: "/login", children: "Login" }) }), _jsx(Button, { className: "bg-indigo-600 hover:bg-indigo-700", children: _jsx(Link, { href: "/register", children: "Get Started" }) })] }), _jsx("div", { className: "md:hidden", children: _jsxs(Sheet, { children: [_jsx(SheetTrigger, { render: _jsx(Button, { variant: "ghost", size: "icon", children: _jsx(Menu, { size: 24 }) }) }), _jsx(SheetContent, { side: "right", className: "w-70", children: _jsxs("div", { className: "mt-10 flex flex-col gap-6", children: [navLinks.map((link) => (_jsx(Link, { href: link.href, className: "text-base font-medium text-gray-700 hover:text-indigo-600", children: link.name }, link.name))), _jsxs("div", { className: "flex flex-col gap-3 border-t pt-5", children: [_jsx(Button, { variant: "outline", children: _jsx(Link, { href: "/login", children: "Login" }) }), _jsx(Button, { children: _jsx(Link, { href: "/register", children: "Get Started" }) })] })] }) })] }) })] }) }));
+  const { data: session, isPending } = authClient.useSession();
+  const router = useRouter();
+
+  async function handleSignout() {
+    await authClient.signOut();
+    router.push("/");
+    router.refresh();
+  }
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/95 text-white backdrop-blur">
+      <nav className="mx-auto flex min-h-20 max-w-7xl items-center justify-between px-6">
+        <Link href="/" className="text-2xl font-bold tracking-tight">
+          Learn<span className="text-cyan-400">Hub</span>
+        </Link>
+
+        <div className="flex items-center gap-5">
+          {publicLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm text-slate-300 transition hover:text-cyan-400"
+            >
+              {link.name}
+            </Link>
+          ))}
+
+          {!isPending && session && (
+            <details className="relative">
+              <summary className="cursor-pointer list-none rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium hover:bg-slate-700">
+                My Account
+              </summary>
+
+              <div className="absolute right-0 mt-3 flex w-48 flex-col rounded-xl border border-slate-700 bg-slate-900 p-2 shadow-xl">
+                <Link href="/create-event" className="rounded-lg px-3 py-2 text-sm hover:bg-slate-800">
+                  Create Event
+                </Link>
+                <Link href="/manage-events" className="rounded-lg px-3 py-2 text-sm hover:bg-slate-800">
+                  Manage Events
+                </Link>
+                <Link href="/joined-events" className="rounded-lg px-3 py-2 text-sm hover:bg-slate-800">
+                  Joined Events
+                </Link>
+                <button
+                  onClick={handleSignout}
+                  className="mt-2 rounded-lg border-t border-slate-700 px-3 py-2 text-left text-sm text-red-400 hover:bg-slate-800"
+                >
+                  Sign Out
+                </button>
+              </div>
+            </details>
+          )}
+
+          {!isPending && !session && (
+            <>
+              <Link href="/login" className="text-sm text-slate-300 hover:text-cyan-400">
+                Login
+              </Link>
+              <Link
+                href="/register"
+                className="rounded-lg bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-400"
+              >
+                Get Started
+              </Link>
+            </>
+          )}
+        </div>
+      </nav>
+    </header>
+  );
 }
