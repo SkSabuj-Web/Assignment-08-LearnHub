@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LearnHub – Social Development Events Platform
 
-## Getting Started
+LearnHub is a web platform where users can discover upcoming social development events, create their own events, and join events that interest them.
 
-First, run the development server:
+## Live Website
+Add your deployed website URL here after deployment.
+
+## Features
+
+1. Browse upcoming social development events.
+2. View event details, including date, location, and description.
+3. Register and log in using Better Auth.
+4. Create events with title, description, category, image, location, and date.
+5. Manage, edit, and delete your own events.
+6. Join upcoming events.
+7. View all joined events in a personal dashboard.
+8. Prevent duplicate event registrations.
+9. Protect private API routes using JWT authentication.
+10. Responsive user interface for different screen sizes.
+
+## Technologies Used
+
+- Next.js
+- React
+- JavaScript
+- Tailwind CSS
+- Better Auth
+- MongoDB
+- Express.js
+- JWT Authentication
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/SkSabuj-Web/Assignment-08-LearnHub.git
+cd Assignment-08-LearnHub
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env.local` file and configure your environment variables.
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Backend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The Express.js backend runs separately. Configure its environment variables in the server project.
 
-## Learn More
+## Author
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Developed as part of Programming Hero Assignment 8.
