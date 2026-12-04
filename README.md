@@ -3,7 +3,7 @@
 LearnHub is a web platform where users can discover upcoming social development events, create their own events, and join events that interest them.
 
 ## Live Website
-Add your deployed website URL here after deployment.
+(https://learnhub-social-events.vercel.app/)
 
 ## Features
 
