@@ -15,6 +15,16 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+    user: {
+    additionalFields: {
+      role: {
+        type: "string",
+        required: true,
+        input: true,
+        defaultValue: "student",
+      },
+    },
+  },
 
   plugins: [jwt()],
 

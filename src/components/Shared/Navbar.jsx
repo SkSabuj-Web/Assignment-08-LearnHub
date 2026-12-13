@@ -38,29 +38,43 @@ export default function Navbar() {
           ))}
 
           {!isPending && session && (
-            <details className="relative">
-              <summary className="cursor-pointer list-none rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium hover:bg-slate-700">
-                My Account
-              </summary>
+            <>
+              <Link
+                href="/dashboard"
+                className="text-sm text-slate-300 transition hover:text-cyan-400"
+              >
+                Dashboard
+              </Link>
+              <details className="relative">
+                <summary className="cursor-pointer list-none rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium hover:bg-slate-700">
+                  My Account
+                </summary>
 
-              <div className="absolute right-0 mt-3 flex w-48 flex-col rounded-xl border border-slate-700 bg-slate-900 p-2 shadow-xl">
-                <Link href="/create-event" className="rounded-lg px-3 py-2 text-sm hover:bg-slate-800">
-                  Create Event
-                </Link>
-                <Link href="/manage-events" className="rounded-lg px-3 py-2 text-sm hover:bg-slate-800">
-                  Manage Events
-                </Link>
-                <Link href="/joined-events" className="rounded-lg px-3 py-2 text-sm hover:bg-slate-800">
-                  Joined Events
-                </Link>
-                <button
-                  onClick={handleSignout}
-                  className="mt-2 rounded-lg border-t border-slate-700 px-3 py-2 text-left text-sm text-red-400 hover:bg-slate-800"
-                >
-                  Sign Out
-                </button>
-              </div>
-            </details>
+                <div className="absolute right-0 mt-3 flex w-52 flex-col rounded-xl border border-slate-700 bg-slate-900 p-2 shadow-xl">
+                  <Link href="/dashboard" className="rounded-lg px-3 py-2 text-sm hover:bg-slate-800">
+                    Dashboard
+                  </Link>
+                  <Link href="/dashboard/premium" className="rounded-lg px-3 py-2 text-sm text-cyan-400 hover:bg-slate-800">
+                    Premium Membership
+                  </Link>
+                  <Link href="/create-event" className="rounded-lg px-3 py-2 text-sm hover:bg-slate-800">
+                    Create Event
+                  </Link>
+                  <Link href="/manage-events" className="rounded-lg px-3 py-2 text-sm hover:bg-slate-800">
+                    Manage Events
+                  </Link>
+                  <Link href="/joined-events" className="rounded-lg px-3 py-2 text-sm hover:bg-slate-800">
+                    Joined Events
+                  </Link>
+                  <button
+                    onClick={handleSignout}
+                    className="mt-2 rounded-lg border-t border-slate-700 px-3 py-2 text-left text-sm text-red-400 hover:bg-slate-800"
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              </details>
+            </>
           )}
 
           {!isPending && !session && (

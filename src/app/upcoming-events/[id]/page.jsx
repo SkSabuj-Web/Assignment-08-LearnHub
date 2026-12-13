@@ -11,6 +11,7 @@ export default function EventDetailsPage() {
 
   const [event, setEvent] = useState(null);
   const [joined, setJoined] = useState(false);
+  const [requiresPremium, setRequiresPremium] = useState(false);
   const [loading, setLoading] = useState(true);
   const [joining, setJoining] = useState(false);
   const [message, setMessage] = useState("");
@@ -78,6 +79,7 @@ export default function EventDetailsPage() {
   async function joinEvent() {
     setJoining(true);
     setMessage("");
+    setRequiresPremium(false);
 
     try {
       const result = await authClient.token();
@@ -101,6 +103,13 @@ export default function EventDetailsPage() {
         setJoined(true);
         setMessage(data.message);
         return;
+      }
+
+      if (response.status === 403) {
+        setRequiresPremium(true);
+        throw new Error(
+          data.message || "Premium membership required to join events."
+        );
       }
 
       if (!response.ok) {
@@ -185,7 +194,19 @@ export default function EventDetailsPage() {
         )}
 
         {message && (
-          <p className="mt-4 text-cyan-300">{message}</p>
+          <div className="mt-4 space-y-3">
+            <p className={requiresPremium ? "text-amber-300" : "text-cyan-300"}>
+              {message}
+            </p>
+            {requiresPremium && (
+              <Link
+                href="/dashboard/premium"
+                className="inline-block rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-300"
+              >
+                Upgrade to Premium
+              </Link>
+            )}
+          </div>
         )}
       </article>
     </main>
