@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -9,17 +10,45 @@ import {
   ShieldAlert,
   CalendarCheck,
   FolderKanban,
+  ShieldCheck,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 
 export default function DashboardPage() {
   const { data: session, isPending } = authClient.useSession();
+
   const [membership, setMembership] = useState({
     loadedFor: null,
     isPremium: false,
     premiumSince: null,
     error: "",
   });
+
+  // Get role from Better Auth session
+  const userRole = (
+    session?.user?.role || "student"
+  ).toLowerCase();
+
+  const roleConfig = {
+    admin: {
+      label: "Admin",
+      className:
+        "border-purple-500/40 bg-purple-500/10 text-purple-300",
+    },
+    teacher: {
+      label: "Teacher",
+      className:
+        "border-blue-500/40 bg-blue-500/10 text-blue-300",
+    },
+    student: {
+      label: "Student",
+      className:
+        "border-cyan-500/40 bg-cyan-500/10 text-cyan-300",
+    },
+  };
+
+  const currentRole =
+    roleConfig[userRole] || roleConfig.student;
 
   useEffect(() => {
     if (isPending || !session?.user?.email) return;
@@ -59,6 +88,7 @@ export default function DashboardPage() {
         }
 
         const data = await response.json();
+
         if (!cancelled) {
           setMembership({
             loadedFor: userEmail,
@@ -80,6 +110,7 @@ export default function DashboardPage() {
     }
 
     loadMembershipStatus();
+
     return () => {
       cancelled = true;
     };
@@ -103,10 +134,14 @@ export default function DashboardPage() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-16 text-white">
         <div className="max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center">
-          <h1 className="mb-3 text-2xl font-bold">Login Required</h1>
+          <h1 className="mb-3 text-2xl font-bold">
+            Login Required
+          </h1>
+
           <p className="mb-6 text-slate-400">
             Please login to view your LearnHub dashboard and membership status.
           </p>
+
           <Link
             href="/login"
             className="inline-block rounded-xl bg-cyan-500 px-6 py-3 font-bold text-slate-950 hover:bg-cyan-400"
@@ -121,9 +156,14 @@ export default function DashboardPage() {
   return (
     <main className="min-h-screen bg-slate-950 px-6 py-16 text-white">
       <div className="mx-auto max-w-5xl">
+
+        {/* Dashboard Header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="mb-2 text-3xl font-bold">My Dashboard</h1>
+            <h1 className="mb-2 text-3xl font-bold">
+              My Dashboard
+            </h1>
+
             <p className="text-slate-400">
               Welcome back,{" "}
               <span className="font-medium text-white">
@@ -131,6 +171,16 @@ export default function DashboardPage() {
               </span>
               .
             </p>
+
+            {/* User Role Badge */}
+            <div className="mt-3">
+              <span
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold ${currentRole.className}`}
+              >
+                <ShieldCheck size={16} />
+                {currentRole.label}
+              </span>
+            </div>
           </div>
 
           {!membershipLoading && (
@@ -156,10 +206,14 @@ export default function DashboardPage() {
           )}
         </div>
 
+        {/* Membership Status */}
         <div className="mb-8 rounded-2xl border border-slate-800 bg-slate-900 p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-lg font-semibold">Membership Status</h2>
+              <h2 className="text-lg font-semibold">
+                Membership Status
+              </h2>
+
               {membershipLoading ? (
                 <p className="mt-1 text-sm text-slate-400">
                   Checking membership status...
@@ -179,8 +233,11 @@ export default function DashboardPage() {
                   join upcoming events.
                 </p>
               )}
+
               {membership.error && (
-                <p className="mt-2 text-sm text-red-400">{membership.error}</p>
+                <p className="mt-2 text-sm text-red-400">
+                  {membership.error}
+                </p>
               )}
             </div>
 
@@ -195,13 +252,17 @@ export default function DashboardPage() {
           </div>
         </div>
 
+        {/* Dashboard Cards */}
         <div className="grid gap-6 md:grid-cols-2">
+
           <Link
             href="/dashboard/premium"
             className="rounded-2xl border border-cyan-500/30 bg-slate-900 p-8 transition hover:border-cyan-400"
           >
             <Crown className="mb-4 text-yellow-400" size={36} />
-            <h2 className="mb-2 text-xl font-bold">Premium Membership</h2>
+            <h2 className="mb-2 text-xl font-bold">
+              Premium Membership
+            </h2>
             <p className="text-slate-400">
               {membership.isPremium
                 ? "View your active LearnHub Premium membership details."
@@ -214,7 +275,9 @@ export default function DashboardPage() {
             className="rounded-2xl border border-slate-700 bg-slate-900 p-8 transition hover:border-cyan-400"
           >
             <CalendarDays className="mb-4 text-cyan-400" size={36} />
-            <h2 className="mb-2 text-xl font-bold">Upcoming Events</h2>
+            <h2 className="mb-2 text-xl font-bold">
+              Upcoming Events
+            </h2>
             <p className="text-slate-400">
               Explore upcoming community and learning events.
             </p>
@@ -225,7 +288,9 @@ export default function DashboardPage() {
             className="rounded-2xl border border-slate-700 bg-slate-900 p-8 transition hover:border-cyan-400"
           >
             <CalendarCheck className="mb-4 text-emerald-400" size={36} />
-            <h2 className="mb-2 text-xl font-bold">Joined Events</h2>
+            <h2 className="mb-2 text-xl font-bold">
+              Joined Events
+            </h2>
             <p className="text-slate-400">
               View events you have registered to attend.
             </p>
@@ -236,11 +301,14 @@ export default function DashboardPage() {
             className="rounded-2xl border border-slate-700 bg-slate-900 p-8 transition hover:border-cyan-400"
           >
             <FolderKanban className="mb-4 text-indigo-400" size={36} />
-            <h2 className="mb-2 text-xl font-bold">Manage Events</h2>
+            <h2 className="mb-2 text-xl font-bold">
+              Manage Events
+            </h2>
             <p className="text-slate-400">
               Create, update, or remove events you organized.
             </p>
           </Link>
+
         </div>
       </div>
     </main>
