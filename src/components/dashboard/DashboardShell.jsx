@@ -8,7 +8,7 @@ import {
   Package, ShoppingBag, Store, User, Users, Wallet, FileCheck2, Tag, Star, CreditCard,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
-import { api, dashboardPath } from "@/lib/api-client";
+import { api } from "@/lib/api-client";
 
 const NAV = {
   admin: [
@@ -86,7 +86,7 @@ export default function DashboardShell({ title, subtitle, children }) {
             );
           })}
           {(user.role !== "admin") && (
-            <Link href={dashboardPath(user)} className="hidden border-t border-slate-100 pt-2 text-xs text-brand-700 lg:block lg:px-3 lg:mt-2">
+            <Link href="/listings" className="hidden border-t border-slate-100 pt-2 text-xs text-brand-700 lg:block lg:px-3 lg:mt-2">
               Public Marketplace →
             </Link>
           )}
